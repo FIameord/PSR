@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orçamentos PSR</title>
+<meta name="theme-color" content="#0f3d5c">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;background:#f2f4f7;color:#17212b;padding-bottom:76px}
+header{background:#0f3d5c;color:#fff;padding:14px 16px;font-weight:700;font-size:19px}
+main{max-width:620px;margin:auto;padding:12px}
+.c{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px #0002}
+h2{font-size:16px;margin:0 0 8px}label{display:block;font-size:13px;color:#52606d;margin-top:8px}
+input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid #cbd2d9;border-radius:8px;background:#fff;color:#17212b}
+button,a.b{font:inherit;font-weight:600;border:0;border-radius:8px;padding:11px 14px;background:#0f3d5c;color:#fff;text-decoration:none;display:inline-block;text-align:center}
+button.s{background:#e4e9ef;color:#17212b}button.g,a.g{background:#147a46}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px}.row>*{flex:1}.row>.f{flex:0 0 auto}
+.l{display:flex;justify-content:space-between;gap:8px;padding:4px 0}.t{font-size:24px;font-weight:800;border-top:2px solid #17212b;margin-top:6px;padding-top:8px}
+small{color:#66727f}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #cbd2d9}
+nav button{flex:1;background:none;color:#66727f;border-radius:0;padding:16px 2px;font-size:14px}nav button.on{color:#0f3d5c;box-shadow:inset 0 3px #e8890c}
+#msg{position:fixed;bottom:80px;left:12px;right:12px;background:#17212b;color:#fff;padding:12px;border-radius:8px;display:none}
+summary{font-weight:700;cursor:pointer;padding:4px 0}h3{font-size:14px;margin:12px 0 4px}li{margin-bottom:4px}
+.c input,.c select,.c textarea{margin-top:4px}.it{margin-top:12px}.mini button{padding:6px;font-size:13px}.qt{width:56px}.pr{width:80px}
+label.chk{display:flex;gap:10px;align-items:center;font-size:15px;color:#17212b;padding:4px 0}.c label.chk input{width:20px;height:20px;margin:0}
+.w{width:100%}.chips{display:flex;flex-wrap:wrap;gap:6px}pre{white-space:pre-wrap;font:13px system-ui;background:#f2f4f7;padding:10px;border-radius:8px}
+.fotos{display:flex;flex-wrap:wrap;gap:8px}figure{margin:8px 0 0;width:46%}figure img{width:100%;border-radius:8px}.logo{max-width:140px;display:block;margin:8px 0}
+summary{font-weight:700;cursor:pointer;padding:4px 0}h3{font-size:14px;margin:12px 0 4px}li{margin-bottom:4px}
+.c input,.c select,.c textarea{margin-top:4px}.it{margin-top:12px}.mini button{padding:6px;font-size:13px}.qt{width:56px}.pr{width:80px}
+label.chk{display:flex;gap:10px;align-items:center;font-size:15px;color:#17212b;padding:4px 0}.c label.chk input{width:20px;height:20px;margin:0}
+.w{width:100%}.chips{display:flex;flex-wrap:wrap;gap:6px}pre{white-space:pre-wrap;font:13px system-ui;background:#f2f4f7;padding:10px;border-radius:8px}
+.fotos{display:flex;flex-wrap:wrap;gap:8px}figure{margin:8px 0 0;width:46%}figure img{width:100%;border-radius:8px}.logo{max-width:140px;display:block;margin:8px 0}
+summary{font-weight:700;cursor:pointer;padding:4px 0}h3{font-size:14px;margin:12px 0 4px}li{margin-bottom:4px}
+.c input,.c select,.c textarea{margin-top:4px}.it{margin-top:12px}.mini button{padding:6px;font-size:13px}.qt{width:56px}.pr{width:80px}
+label.chk{display:flex;gap:10px;align-items:center;font-size:15px;color:#17212b;padding:4px 0}.c label.chk input{width:20px;height:20px;margin:0}
+.w{width:100%}.chips{display:flex;flex-wrap:wrap;gap:6px}pre{white-space:pre-wrap;font:13px system-ui;background:#f2f4f7;padding:10px;border-radius:8px}
+.fotos{display:flex;flex-wrap:wrap;gap:8px}figure{margin:8px 0 0;width:46%}figure img{width:100%;border-radius:8px}.logo{max-width:140px;display:block;margin:8px 0}
+</style></head><body>
+<header id="top">Orçamentos PSR</header><main id="m"></main><nav id="nav"></nav><div id="msg"></div>
+<script>
+// nome | categoria | horas | palavras | material | ferramentas | passos | cuidados | jeitinho (sem a ferramenta X)
+const BASE=`Trocar chuveiro|Elétrica|1|chuveiro|Chuveiro; Fita veda rosca; Conector adequado; Fita isolante|Chave de teste ou multímetro; Chave de fenda e philips; Alicate; Escada|Pergunte a potência e a tensão (127 ou 220 V);Desligue o disjuntor e teste se está sem tensão;Solte os fios e retire o chuveiro antigo;Aplique veda rosca e rosqueie o novo com a mão;Ligue fios e terra com conector firme;Abra a água e encha o chuveiro ANTES de ligar o disjuntor|Confira se cabo e disjuntor aguentam a potência nova;Nunca emende fio de chuveiro só com fita;Fio derretido ou disjuntor errado: pare e orce o reparo|Sem chave de grifo para o cano: pano e alicate bomba d'água, sem forçar
+Trocar resistência de chuveiro|Elétrica|0.5|resistencia|Resistência do modelo do chuveiro|Chave de fenda; Alicate de bico|Anote marca, modelo e tensão;Desligue o disjuntor e a água;Abra o chuveiro e fotografe o encaixe;Troque a resistência igual;Encha de água antes de ligar|Não estique nem corte resistência;Contato queimado pede troca do chuveiro|Sem alicate de bico: pinça firme, com o disjuntor desligado
+Trocar tomada ou interruptor|Elétrica|0.4|tomada,interruptor|Tomada ou interruptor; Fita isolante|Chave de teste ou multímetro; Chave philips; Alicate de corte e desencapador|Desligue o disjuntor e teste;Fotografe as ligações;Solte a peça antiga;Ligue fase, neutro e terra (no interruptor, interrompa a fase);Aperte, encaixe sem esmagar fios, religue e teste|Tomada de 10 A não serve para aparelho de 20 A;Fio ressecado ou derretido: avise o cliente|Sem desencapador: estilete com leveza, sem marcar o cobre
+Instalar luminária ou plafon|Elétrica|0.6|luminaria,plafon,lustre|Luminária; Buchas e parafusos; Conector|Furadeira; Chave de teste; Chave philips; Escada|Desligue o disjuntor e teste;Marque a furação pela base;Fure longe da passagem de fios;Fixe a base e ligue com conector;Monte, religue e teste|Peça pesada não pode ficar presa só no gesso;Confira se há laje, forro ou madeira|Sem conector: emenda torcida e bem isolada
+Trocar lâmpada ou bocal|Elétrica|0.3|lampada,bocal|Lâmpada; Bocal|Chave philips; Chave de teste; Escada|Desligue o disjuntor;Retire a lâmpada e o bocal;Ligue a fase no contato central;Fixe, rosqueie e teste|Espere a lâmpada esfriar|Lâmpada quebrada no bocal: alicate de bico com a energia desligada
+Instalar ventilador de teto|Elétrica|1.5|ventilador|Ventilador; Buchas ou chumbadores; Conectores|Furadeira; Chave de teste; Chaves; Escada|Confira pé-direito e ponto de fixação;Desligue o disjuntor e teste;Fixe o suporte em estrutura firme;Monte motor e pás;Ligue conforme o esquema do fabricante;Teste as velocidades|Nunca fixe só no forro de gesso ou PVC;Pás a 2,30 m do piso, no mínimo|Sem ajudante: monte as pás só depois do motor preso
+Trocar disjuntor|Elétrica|0.75|disjuntor|Disjuntor da mesma especificação|Multímetro; Chaves isoladas; Alicate|Descubra por que desarma antes de trocar;Desligue o geral e teste;Fotografe e troque por um de mesma corrente e curva;Reaperte os terminais e teste|Nunca aumente a corrente sem conferir a bitola do cabo;Barramento continua energizado: sem segurança, não mexa|Não há substituto seguro para o multímetro
+Trocar torneira|Hidráulica|0.6|torneira|Torneira; Fita veda rosca|Chave inglesa; Pano|Feche o registro e abra a torneira para aliviar;Retire a antiga;Limpe a rosca;Aplique veda rosca no sentido do aperto;Rosqueie, abra o registro e confira vazamento|Registro que não fecha: resolva antes;Não aperte demais peça plástica|Sem chave inglesa: alicate bomba d'água com pano para não riscar
+Trocar sifão|Hidráulica|0.5|sifao|Sifão; Anel de vedação|Balde; Pano; Estilete|Coloque o balde;Solte o sifão antigo;Meça e corte o novo se precisar;Monte com os anéis no lugar;Encha a pia e solte a água para testar|Sifão precisa da curva com água para barrar cheiro|Sem serra: estilete riscando várias vezes no tubo flexível
+Desentupir pia ou ralo|Hidráulica|1|desentupir,entupid,ralo|Vedante; Anel de vedação|Desentupidor; Sonda; Balde; Luvas|Pergunte o que pode ter caído;Limpe o sifão;Use o desentupidor;Passe a sonda se persistir;Teste com bastante água|Não misture produtos químicos;Se volta em outro ralo, o problema pode estar na rede|Sem desentupidor: garrafa PET cortada serve de êmbolo
+Consertar descarga ou caixa acoplada|Hidráulica|1|descarga,caixa acoplada|Reparo da descarga (mesma marca)|Chave inglesa; Chave de fenda|Feche a água;Abra a caixa e veja se o defeito é na entrada ou na saída;Troque o reparo;Regule a boia;Teste várias vezes|Tampa de louça quebra fácil: apoie sobre um pano|Sem a peça na hora: limpe a vedação e regule a boia como provisório, avisando o cliente
+Instalar registro ou ducha higiênica|Hidráulica|0.75|registro,ducha|Peça; Fita veda rosca|Chave inglesa; Furadeira|Feche o registro geral;Retire a peça ou tampão;Vede a rosca e instale;Fixe o suporte;Abra a água e teste|Furo perto de ponto de água pode pegar cano|Sem chave para registro interno: orce antes, não improvise
+Pendurar quadro, espelho ou prateleira|Furar e pendurar|0.4|quadro,espelho,prateleira|Buchas e parafusos|Furadeira; Broca certa; Nível; Trena; Lápis|Pergunte a altura e o tipo de parede;Marque com nível;Confira onde passam fios e canos;Fure, coloque bucha e parafuso;Teste o peso|Não fure na linha de tomadas, registros e interruptores;Drywall pede bucha própria|Sem nível: app de nível no celular ou mangueira com água
+Instalar suporte de TV|Furar e pendurar|1|tv,televisao,televisor|Suporte de TV; Buchas e parafusos|Furadeira de impacto; Nível; Trena; Chaves|Confira tamanho e peso da TV;Defina a altura (centro perto dos olhos de quem senta);Marque e confira fios e canos;Fure e fixe a base;Encaixe a TV com ajuda e trave|Drywall só com reforço ou bucha própria para carga;TV grande pede duas pessoas|Sem detector de metal: siga as linhas das tomadas e evite
+Instalar cortina ou varão|Furar e pendurar|0.6|cortina,varao|Varão ou trilho; Buchas e parafusos|Furadeira; Trena; Nível; Escada|Meça o vão e combine o avanço;Marque os suportes com nível;Fure e fixe;Monte varão e cortina|Acima da janela há vergas de concreto: use broca de vídea|Sem ajudante: fita crepe segura a trena nas medidas
+Trocar fechadura|Portas e fechaduras|0.75|fechadura,maçaneta|Fechadura do mesmo padrão|Chaves; Formão; Furadeira; Trena|Meça distância de broca e espessura da porta;Retire a antiga;Ajuste o encaixe se preciso;Instale e alinhe o batente;Teste com a porta aberta antes de fechar|Nunca teste a chave só com a porta fechada|Sem formão: estilete forte e lixa para pequenos ajustes
+Instalar fechadura eletrônica|Portas e fechaduras|1.5|fechadura eletronica,fechadura digital|Fechadura eletrônica; Pilhas|Furadeira; Serra copo; Gabarito; Chaves|Confira espessura, lado de abertura e modelo;Cole o gabarito do fabricante;Fure devagar;Passe o cabo sem prensar e monte;Cadastre senhas com o cliente e teste aberta|Porta de vidro ou metal pode pedir kit próprio;Entregue a chave reserva e ensine a troca de pilha|Sem serra copo do tamanho: não improvise o furo, alugue ou compre
+Ajustar porta ou dobradiça|Portas e fechaduras|0.75|porta,dobradica|Dobradiças; Parafusos|Chaves; Lixa; Plaina; Calço|Veja onde pega;Reaperte dobradiças;Calce ou troque parafusos;Lixe só o necessário;Teste abrir e fechar|Porta oca não aceita muito desbaste|Parafuso espanado: palito com cola no furo
+Montar guarda-roupa|Móveis|3|guarda roupa,guardaroupa,roupeiro|Cola; Parafusos extras|Parafusadeira; Martelo; Chave allen; Trena|Confira as peças pelo manual;Monte a base e confira o esquadro;Suba laterais e prateleiras;Pregue o fundo alinhado;Coloque portas e regule|Peça vídeo ou foto antes se for desmontagem;Fixe na parede se houver risco de tombar|Sem parafusadeira: chave e sabão no parafuso facilitam
+Montar móvel pequeno|Móveis|1|movel,mesa,rack,comoda,armario,estante|Parafusos extras|Parafusadeira; Chave allen; Martelo de borracha|Separe as peças;Siga o manual;Aperte tudo só no final;Nivele|MDF racha com aperto forte|Sem martelo de borracha: martelo comum com um pano
+Consertar gaveta ou porta de armário|Móveis|0.6|gaveta,corredica|Corrediças ou dobradiças|Chaves; Trena; Furadeira|Identifique a peça com defeito;Leve a medida ou amostra;Troque em par;Alinhe e teste|MDF estufado pode não segurar parafuso|Furo gasto: mude alguns milímetros ou use bucha para MDF
+Instalar rede de proteção|Instalações|2|rede,tela de protecao|Rede certificada; Buchas; Ganchos; Corda|Furadeira; Trena; Tesoura; Cinto e ancoragem|Meça todos os vãos;Confira regras do condomínio;Fure e fixe ganchos no espaçamento do fabricante;Passe a corda e tensione;Confira cada ponto|Trabalho em altura: só com cinto preso e treinamento (NR-35);Siga a NBR 16046;Não prenda em parte solta ou podre|Equipamento de altura não tem substituto
+Instalar tela mosquiteira|Instalações|0.75|mosquiteira|Tela; Perfil ou velcro|Trena; Estilete; Parafusadeira|Meça largura e altura em três pontos;Escolha fixa, de correr ou velcro;Corte e monte;Instale e confira frestas|Não serve como proteção contra queda|Sem roletador: cabo de colher sem ponta ajuda a encaixar o cordão
+Instalar box de banheiro|Vidraçaria|3|box|Kit box; Vidro temperado; Silicone|Furadeira; Broca de porcelanato; Nível; Ventosas|Meça vão, prumo e piso antes de pedir o vidro;Marque e fixe os perfis;Assente os vidros com calços;Regule e vede;Oriente a esperar o silicone curar|Vidro temperado não se corta e quebra se bater na quina;Quebra de revestimento: combine antes|Sem ventosa: luvas antiderrapantes e duas pessoas
+Instalar espelho colado|Vidraçaria|1|espelho colado,espelho no banheiro|Cola própria para espelho; Fita dupla face|Nível; Trena; Luvas|Limpe e seque a parede;Marque o nível;Aplique cola própria em cordões verticais;Pressione e apoie até curar|Silicone ácido mancha o espelho|Sem escora: fita crepe e calço embaixo
+Trocar vidro pequeno de janela|Vidraçaria|1|vidro|Vidro na medida; Massa ou silicone|Luvas; Estilete; Espátula; Trena|Proteja a área;Retire os cacos com luva;Meça com folga;Assente e vede|Em altura ou vidro grande, avalie antes de aceitar|Sem espátula: faca de mesa velha para tirar a massa
+Configurar roteador Wi-Fi|Informática|0.75|roteador,wifi,wi fi,internet|Cabo de rede|Celular ou notebook; Alicate de crimpar|Peça os dados do provedor;Ligue e acesse o painel;Troque senha do painel e do Wi-Fi;Posicione no centro e alto;Teste nos aparelhos do cliente|Não guarde a senha do cliente sem permissão|Sem notebook: app do fabricante no celular
+Formatar computador|Informática|2|formatar,computador,notebook|Pen drive de instalação|Pen drive; Chave philips pequena|Combine o backup e confirme por escrito;Anote programas e licenças;Instale o sistema e drivers;Atualize e teste|Nunca formate sem o cliente confirmar o backup;Use software licenciado|Sem segundo HD: nuvem do próprio cliente
+Pintar parede (por parede)|Acabamento|2|pintar,pintura,parede|Tinta; Lixa; Fita crepe|Rolo; Pincel; Bandeja; Lona|Proteja piso e móveis;Lixe e tire o pó;Corrija furos;Passe duas demãos respeitando a secagem|Mofo e infiltração voltam se a causa não for resolvida|Sem bandeja: caixa forrada com sacola
+Aplicar silicone em box ou pia|Acabamento|0.6|silicone,vedar,vedacao|Silicone antimofo|Aplicador; Estilete; Fita crepe|Retire o silicone velho;Limpe e seque;Proteja com fita;Aplique e alise;Tire a fita na hora|Não molhar até curar|Sem aplicador: cabo de martelo empurrando o êmbolo, com calma
+Instalar forro de PVC (por m²)|Acabamento|0.6|forro,pvc|Réguas de PVC; Perfis; Parafusos|Parafusadeira; Nível; Trena; Serra|Marque o nível em volta;Fixe a estrutura;Instale os perfis;Encaixe as réguas;Faça os acabamentos|Cuidado com fiação sobre o forro|Sem nível a laser: mangueira de nível
+Limpar calha|Serviços diversos|1.5|calha|Saco para entulho; Vedante|Escada; Luvas; Cinto|Avalie o acesso;Retire folhas e lama;Teste o escoamento;Vede furos|Risco de queda: sem ponto seguro, recuse;Não pise em telha frágil|Sem pá própria: garrafa PET cortada
+Instalar filtro ou purificador|Serviços diversos|0.75|filtro,purificador|Kit de instalação; Fita veda rosca|Furadeira; Chave inglesa|Feche a água;Instale a derivação;Fixe o aparelho;Deixe correr água conforme o fabricante|Se tiver parte elétrica, confira a tomada|Sem chave inglesa: alicate com pano`.split('\n').map(l=>{const[n,c,h,k,mat,fer,pas,cui,jei]=l.split('|');return{n,c,h:+h,k:k.split(','),mat,fer,pas,cui,jei}});
+const DICAS=`Antes de sair, confira o checklist e carregue a bateria da parafusadeira.
+Fotografe antes de mexer: protege você e o cliente.
+Combine por mensagem o valor e o que está incluso.
+Fure só depois de pensar em fio e cano: desconfie da linha de tomadas e registros.
+Peça foto e medida antes de orçar móvel, box, rede ou tela.
+Peça sinal quando for comprar material para o cliente.
+Não sabe fazer com segurança? Diga que vai avaliar. Recusar também é profissional.
+Ao terminar, teste na frente do cliente, limpe o local e peça indicação.
+Um serviço por vez: termine, confira e só então passe para o próximo.`;
+
+'use strict';
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/-/g,' ');
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const R=v=>'R$ '+(+v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=v=>Math.max(0,parseFloat(String(v).replace(',','.'))||0);
+const r2=v=>Math.round(v*100)/100;
+const dBR=s=>s?s.slice(0,10).split('-').reverse().join('/'):'';
+const hoje=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('psr_'+k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem('psr_'+k,JSON.stringify(v))}catch{toast('Memória cheia: não salvou. Faça uma cópia e apague itens antigos.')}};
+function toast(t){$('msg').textContent=t;$('msg').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('msg').style.display='none',3500)}
+
+const POL=`Política de atendimento - PSR
+
+O valor do orçamento contempla a execução dos serviços nas condições previamente informadas e apresentadas pelo(a) cliente.
+
+Caso algum serviço não possa ser executado devido a divergências de medidas, materiais incorretos ou incompatíveis, ausência de condições adequadas no ambiente ou interferências de terceiros, poderá ser aplicada uma taxa de deslocamento e atendimento de R$ 50,00 a R$ 60,00, mediante comunicação e aprovação prévia do(a) cliente.
+
+Essa taxa considera o deslocamento, a reserva de agenda, o tempo disponibilizado e a estrutura mobilizada para o atendimento.
+
+A PSR prioriza a busca por soluções alternativas e viáveis para evitar que o serviço deixe de ser realizado. Qualquer alteração de escopo ou custo será previamente comunicada ao(à) cliente.
+
+PSR - Pronto Socorro Residencial
+Compromisso com a qualidade, segurança e transparência em cada serviço.`;
+const MSGS={
+'Primeiro atendimento':'Olá, Sou Iago Yuri da PSR |Pronto socorro Residencial é um prazer te atender.\n\nPra agilizar o seu atendimento preciso saber qual serviço que posso te ajudar?\n\nPode também me falar seu nome e endereço ou bairro?',
+'Pedir fotos':'Se puder, me manda uma foto ou vídeo do local? Assim já te passo o valor mais certinho.',
+'Tá caro':'Entendo! O valor inclui o serviço bem feito e com garantia. Se quiser, posso tirar algum item para caber no seu orçamento.',
+'Cobrar resposta':'Oi {cliente}, tudo bem? Passando pra saber se ficou alguma dúvida no orçamento {num}, de {total}.',
+'Cobrar pagamento':'Oi {cliente}, tudo bem? Ficou pendente o valor de {total} do {num}. Pode me confirmar quando conseguir?',
+'Estou a caminho':'Oi {cliente}, já estou a caminho!',
+'Garantia e indicação':'Oi {cliente}, ficou tudo certo com o serviço? Se gostou, me indica para os vizinhos, isso ajuda muito!'};
+const PADRAO={nome:'PSR - Pronto Socorro Residencial',fone:'',cidade:'Betim - MG',pix:'',email:'',logo:'',dia:250,horas:4,min:25,margem:0,pacote:true,dOutro:15,dRep:30,semDesc:'disjuntor, desentupir, descarga',combustivel:6,kml:35,desgaste:0.3,urg:30,sinal:0,cartao:0,pgto:'Pix, dinheiro ou cartão',validade:7,garantia:90,markup:0,mostraPol:true,politica:POL,
+ kits:'Kit chuveiro: Chuveiro; Fita veda rosca; Conector; Fita isolante\nKit fixação: Bucha 6; Bucha 8; Parafusos; Broca 6; Broca 8\nKit elétrica: Fita isolante; Conectores; Tomada; Interruptor\nKit hidráulica: Fita veda rosca; Silicone; Anéis de vedação',dicas:DICAS};
+let cfg={...PADRAO,...load('cfg',{})};
+if(cfg.nome==='')cfg.nome=PADRAO.nome;
+let precos=load('precos',{}),faixas=load('faixas',{}),extras=load('extras',[]),notas=load('notas',{}),hist=load('hist',[]),msgs={...MSGS,...load('msgs',{})},clientes=load('clientes',{}),gastos=load('gastos',[]);
+const blank=()=>({cli:'',fone:'',end:'',data:'',hora:'',itens:[],lista:null,km:0,miudo:0,desc:0,obs:'',urg:false,semMin:false,semPac:false});
+let q={...blank(),...load('rascunho',{})},tab='orc',sub='',busca='',filtro='Todos';
+const abertos=new Set();
+const servs=()=>BASE.concat(extras);
+const sugerido=s=>Math.round(cfg.dia/(cfg.horas||4)*s.h)||s.v||0;
+const medio=s=>precos[s.n]??s.v??sugerido(s);
+const faixa=s=>({min:faixas[s.n]?.min??Math.round(medio(s)*.8),med:medio(s),max:faixas[s.n]?.max??Math.round(medio(s)*1.35)});
+const keep=()=>save('rascunho',q);
+
+function lista(){if(q.lista)return q.lista;const m=new Map();
+ q.itens.forEach(i=>(i.mat||'').split(';').map(x=>x.trim()).filter(Boolean).forEach(n=>m.set(n,(m.get(n)||0)+i.q)));
+ return[...m].map(([n,qt])=>({n,q:qt,v:0}))}
+function calc(){
+ const k=1+cfg.margem/100,itens=q.itens.map(i=>({...i,u:r2(i.v*k)}));
+ const soma=r2(itens.reduce((a,i)=>a+i.u*i.q,0)),unid=itens.reduce((a,i)=>a+i.q,0);
+ let pac=0;
+ if(cfg.pacote&&!q.semPac&&unid>=2){
+  const sem=cfg.semDesc.split(',').map(x=>norm(x.trim())).filter(Boolean);
+  const topo=itens.reduce((a,i)=>i.u>a.u?i:a,itens[0]);
+  for(const i of itens){if(sem.some(s=>norm(i.n).includes(s)))continue;
+   if(i!==topo)pac+=i.u*cfg.dOutro/100;
+   pac+=i.u*(i.q-1)*cfg.dRep/100}}
+ pac=r2(Math.min(pac,soma));
+ const minimo=itens.length&&!q.semMin?r2(cfg.dia*cfg.min/100):0;
+ const liq=r2(soma-pac),base=Math.max(liq,minimo),urg=q.urg?r2(base*cfg.urg/100):0;
+ const desloc=r2(q.km*2*((cfg.kml?cfg.combustivel/cfg.kml:0)+cfg.desgaste)),miudo=r2(q.miudo*k);
+ const mat=lista(),matTot=r2(mat.reduce((a,m)=>a+m.q*m.v,0)*(1+cfg.markup/100));
+ const bruto=base+urg+desloc+miudo+matTot,desc=r2(Math.min(q.desc,bruto));
+ return{itens,soma,pac,ajuste:r2(base-liq),urg,desloc,miudo,mat,matTot,desc,total:r2(bruto-desc),mo:r2(base+urg)}}
+function doc(){const c=calc();return{num:q.num||'',ref:q.ref||'',cli:q.cli,end:q.end,data:q.data,hora:q.hora,obs:q.obs,
+ itens:c.itens.map(i=>[i.q,i.n,r2(i.u*i.q)]),forn:c.mat.filter(m=>m.n&&m.v>0).map(m=>m.q+'x '+m.n),mat:c.mat.filter(m=>m.n&&!m.v).map(m=>m.q+'x '+m.n),
+ pac:c.pac,aj:c.ajuste,urg:c.urg,des:c.desloc,miu:c.miudo,mt:c.matTot,dsc:c.desc,tot:c.total,
+ pol:cfg.mostraPol?cfg.politica:'',
+ p:{nome:cfg.nome,fone:cfg.fone,cidade:cfg.cidade,pix:cfg.pix,validade:cfg.validade,garantia:cfg.garantia,pgto:cfg.pgto,sinal:cfg.sinal,cartao:cfg.cartao}}}
+function linhas(d,recibo){
+ const L=[[d.p.nome,16],[[d.p.fone,d.p.cidade].filter(Boolean).join(' - ')],[''],
+ [(recibo?'RECIBO ':d.ref?'ADITIVO ':'ORÇAMENTO ')+d.num,14]];
+ if(d.ref)L.push(['Complemento do orçamento '+d.ref]);
+ L.push(['Cliente: '+(d.cli||'-')]);
+ if(d.end)L.push(['Endereço: '+d.end]);
+ L.push(['Data: '+dBR(hoje())]);
+ if(d.data&&!recibo)L.push(['Serviço previsto: '+dBR(d.data)+(d.hora?' às '+d.hora:'')]);
+ L.push(['']);
+ d.itens.forEach(([n,nome,v])=>L.push([`${n}x ${nome} - ${R(v)}`]));
+ if(d.pac>0)L.push(['Desconto por pacote: -'+R(d.pac)]);
+ for(const[v,t]of[[d.aj,'Visita mínima (complemento)'],[d.urg,'Atendimento de urgência'],[d.des,'Deslocamento'],[d.miu,'Material miúdo'],[d.mt,'Material fornecido']])if(v>0)L.push([t+' - '+R(v)]);
+ if(d.forn?.length&&d.mt>0)L.push(['  ('+d.forn.join(', ')+')']);
+ if(d.dsc>0)L.push(['Desconto: -'+R(d.dsc)]);
+ L.push([''],['TOTAL: '+R(d.tot),14],['']);
+ if(!recibo){
+  if(d.p.sinal>0)L.push([`Entrada de ${d.p.sinal}%: ${R(d.tot*d.p.sinal/100)}`]);
+  if(d.p.pgto)L.push(['Pagamento: '+d.p.pgto]);
+  if(d.p.cartao>0)L.push(['No cartão: '+R(d.tot*(1+d.p.cartao/100))]);
+  if(d.mat?.length){L.push([''],['Material por conta do cliente (não incluso no total):']);d.mat.forEach(m=>L.push(['- '+m]))}}
+ if(d.obs)L.push([''],['Obs.: '+d.obs]);
+ if(recibo)L.push(['Recebi o valor acima pelos serviços descritos.'],[`Garantia do serviço: ${d.p.garantia} dias.`],[''],['_______________________________'],[d.p.nome]);
+ else L.push([`Orçamento válido por ${d.p.validade} dias.`]);
+ if(d.p.pix)L.push(['Chave Pix: '+d.p.pix]);
+ if(!recibo&&d.pol){L.push(['']);d.pol.split('\n').forEach(t=>L.push([t,9]))}
+ return L}
+const texto=(d,r)=>linhas(d,r).map(l=>l[0]).join('\n');
+
+function pdfBytes(L,logo){
+ const pages=[[]];let y=800,img=null;
+ if(logo){const bin=atob(logo.data.split(',')[1]),h=60,w=Math.min(160,h*logo.w/logo.h),hh=w*logo.h/logo.w;img={bin,w:logo.w,h:logo.h};pages[0].push(`q ${w} 0 0 ${hh} ${545-w} ${815-hh} cm /Im1 Do Q`)}
+ for(const[t,s=11]of L){const max=Math.floor((logo&&y>730?320:495)/(s*.55));let r=String(t).replace(/[–—]/g,'-').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[^\x20-\x7e\xa0-\xff]/g,' ');
+  do{let c=r.length>max?r.lastIndexOf(' ',max):r.length;if(c<=0)c=max;
+   if(y<50){pages.push([]);y=800}
+   pages.at(-1).push(`BT /F${s>11?2:1} ${s} Tf 50 ${y} Td (${r.slice(0,c).replace(/[\\()]/g,'\\$&')}) Tj ET`);
+   y-=s+6;r=r.slice(c).trim()}while(r)}
+ const o=['<</Type/Catalog/Pages 2 0 R>>','','<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>'],kids=[];
+ let xo='';if(img){o.push(`<</Type/XObject/Subtype/Image/Width ${img.w}/Height ${img.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.bin.length}>>\nstream\n${img.bin}\nendstream`);xo=`/XObject<</Im1 ${o.length} 0 R>>`}
+ for(const p of pages){const s=p.join('\n'),id=o.length+1;kids.push(id+' 0 R');
+  o.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>${xo}>>/Contents ${id+1} 0 R>>`,`<</Length ${s.length}>>\nstream\n${s}\nendstream`)}
+ o[1]=`<</Type/Pages/Kids[${kids.join(' ')}]/Count ${kids.length}>>`;
+ let out='%PDF-1.4\n';const off=o.map((b,i)=>{const at=out.length;out+=`${i+1} 0 obj\n${b}\nendobj\n`;return at});
+ const x=out.length;out+=`xref\n0 ${o.length+1}\n0000000000 65535 f \n`+off.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${o.length+1}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`;
+ return Uint8Array.from(out,c=>c.charCodeAt(0))}
+function baixar(file){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove()}
+async function compartilhar(f){if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}baixar(f);toast('Arquivo salvo em Downloads')}
+const pdf=(d,r)=>compartilhar(new File([pdfBytes(linhas(d,r),cfg.logo)],(r?'Recibo':'Orcamento')+' '+(norm(d.cli).replace(/[^a-z0-9 ]/g,'')||'cliente')+'.pdf',{type:'application/pdf'}));
+const fone55=f=>{const n=String(f).replace(/\D/g,'');return n.length===10||n.length===11?'55'+n:n};
+function zap(fone,t){location.href=`https://wa.me/${fone55(fone)}?text=${encodeURIComponent(t)}`}
+async function copiar(t){try{await navigator.clipboard.writeText(t);toast('Copiado')}catch{prompt('Copie o texto:',t)}}
+function pixCode(valor){
+ const f=(id,v)=>id+String(v.length).padStart(2,'0')+v,limpo=(s,n)=>norm(s).replace(/[^a-z0-9 ]/g,'').replace(/ +/g,' ').toUpperCase().slice(0,n).trim();
+ let k=cfg.pix.trim();if(/^\(\d{2}\)|^\d{2} ?9\d{4}-?\d{4}$/.test(k))k='+55'+k.replace(/\D/g,'');else if(/^[\d.\/-]+$/.test(k))k=k.replace(/\D/g,'');
+ let p=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',k))+f('52','0000')+f('53','986')+f('54',valor.toFixed(2))+f('58','BR')+f('59',limpo(cfg.nome,25)||'PSR')+f('60',limpo(cfg.cidade.split('-')[0],15)||'BETIM')+f('62',f('05','***'))+'6304';
+ let c=0xffff;for(const ch of p){c^=ch.charCodeAt(0)<<8;for(let i=0;i<8;i++)c=(c&0x8000?(c<<1)^0x1021:c<<1)&0xffff}
+ return p+c.toString(16).toUpperCase().padStart(4,'0')}
+const b64=o=>btoa(Array.from(new TextEncoder().encode(JSON.stringify(o)),b=>String.fromCharCode(b)).join('')).replace(/\+/g,'-').replace(/\//g,'_');
+const unb64=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+
+const NUM={um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10};
+function entender(t){
+ let nome='';const mc=t.match(/client[ea]\s+([^,.\d]+)/i);if(mc){nome=mc[1].trim();t=t.replace(mc[0],' ')}
+ let s=norm(t),km=null;s=s.replace(/(\d+(?:[.,]\d+)?)\s*(km|quilometros?)\b/,(_,n)=>{km=num(n);return' '});
+ const achados=[];
+ for(const parte of s.split(/,(?!\d)|;|\.(?!\d)|\be\b|\bmais\b|\btambem\b|\bdepois\b/)){
+  let best=null,len=0;
+  for(const sv of servs())for(const kk of(sv.k||[sv.n])){const k=norm(kk);
+   if(k.length>len&&new RegExp('\\b'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(k==='entupid'?'':'(s|es)?\\b')).test(parte)){best=sv;len=k.length}}
+  if(!best)continue;
+  const m=parte.match(/\b(\d+|um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez)\b/);
+  achados.push({sv:best,q:m?(NUM[m[1]]||+m[1]):1})}
+ return{achados,km,nome}}
+function add(sv,n=1){const i=q.itens.find(x=>x.n===sv.n);if(i)i.q+=n;else q.itens.push({n:sv.n,q:n,v:medio(sv),mat:sv.mat||''});q.lista=null}
+
+function salvar(st){
+ if(!q.itens.length){toast('Adicione pelo menos um serviço');return null}
+ if(!q.num){const n=load('seq',0)+1;save('seq',n);q.num='nº '+String(n).padStart(3,'0')}
+ let h=hist.find(h=>h.q.num===q.num);if(!h){h={st:'Rascunho',criado:hoje()};hist.unshift(h)}
+ Object.assign(h,{q:structuredClone(q),d:doc(),total:calc().total});if(st&&['Rascunho'].includes(h.st))h.st=st;
+ if(q.cli){clientes[q.cli]={fone:q.fone,end:q.end};save('clientes',clientes)}
+ keep();save('hist',hist);return h}
+
+// fotos ficam no IndexedDB
+const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('psr',1);r.onupgradeneeded=()=>r.result.createObjectStore('fotos');r.onsuccess=()=>ok(r.result);r.onerror=no});
+async function fotos(k,v){const d=await db();return new Promise((ok,no)=>{const t=d.transaction('fotos',v?'readwrite':'readonly'),s=t.objectStore('fotos'),r=v?s.put(v,k):s.get(k);t.oncomplete=()=>ok(r.result);t.onerror=no})}
+function reduzir(file,max){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);ok({data:c.toDataURL('image/jpeg',.75),w:c.width,h:c.height})};i.onerror=no;i.src=URL.createObjectURL(file)})}
+async function mostraFotos(){for(const el of document.querySelectorAll('[data-fotos]')){const l=await fotos(el.dataset.fotos).catch(()=>[])||[];el.innerHTML=l.map(f=>`<figure><img src="${esc(f.src)}" alt="Foto ${esc(f.t)}"><figcaption>${esc(f.t)}</figcaption></figure>`).join('')}}
+
+function ics(h){const d=h.q.data.replace(/-/g,''),hr=(h.q.hora||'08:00').replace(':','')+'00';
+ const e=s=>String(s).replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n');
+ return new File([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:PSR','BEGIN:VEVENT','UID:'+d+hr+h.q.num.replace(/\D/g,'')+'@psr','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+d+'T'+hr,'DURATION:PT1H','SUMMARY:'+e('Serviço: '+h.q.cli),'LOCATION:'+e(h.q.end),'DESCRIPTION:'+e(h.q.itens.map(i=>i.q+'x '+i.n).join(', ')),'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Lembrete PSR','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')],'compromisso.ics',{type:'text/calendar'})}
+
+const inp=(id,l,v,t='text',ex='')=>`<label for="${id}">${l}</label><input id="${id}" type="${t}" value="${esc(v)}"${t==='number'?' step="any" min="0" inputmode="decimal"':''} ${ex}>`;
+const area=(id,l,v,r=4)=>`<label for="${id}">${l}</label><textarea id="${id}" rows="${r}">${esc(v)}</textarea>`;
+const chk=(id,l,v)=>`<label class="chk"><input id="${id}" type="checkbox"${v?' checked':''}> ${l}</label>`;
+const bt=(a,l,i='',c='s')=>`<button class="${c}" data-a="${a}" data-i="${esc(i)}">${l}</button>`;
+const det=(k,t,c)=>`<details class="c" data-k="${esc(k)}"${abertos.has(k)?' open':''}><summary>${t}</summary>${c}</details>`;
+function resumo(){const c=calc(),l=(t,v,s='')=>v>0?`<div class="l"><span>${t}</span><b>${s}${R(v)}</b></div>`:'';
+ return l('Serviços',c.soma)+l('Desconto por pacote',c.pac,'-')+l('Completa a visita mínima',c.ajuste)+l('Urgência',c.urg)+l('Deslocamento',c.desloc)+l('Material miúdo',c.miudo)+l('Material fornecido',c.matTot)+l('Desconto extra',c.desc,'-')+`<div class="l t"><span>Total</span><span>${R(c.total)}</span></div>`}
+function checklist(itens){const f=new Set();itens.forEach(i=>(servs().find(s=>s.n===i.n)?.fer||'').split(';').filter(Boolean).forEach(x=>f.add(x.trim())));return[...f].map(x=>`<label class="chk"><input type="checkbox"> ${esc(x)}</label>`).join('')||'<small>Adicione serviços para ver a lista.</small>'}
+function guiaHTML(s){const f=faixa(s),li=(t,sep)=>(t||'').split(sep).filter(Boolean).map(x=>`<li>${esc(x.trim())}</li>`).join('');
+ return det('g'+s.n,`${esc(s.n)} <small>${R(f.med)}</small>`,`<p><small>Só para você:</small> mín <b>${R(f.min)}</b> · méd <b>${R(f.med)}</b> · máx <b>${R(f.max)}</b></p>
+ ${s.pas?`<h3>Como fazer</h3><ol>${li(s.pas,';')}</ol><h3>⚠️ Cuidados</h3><ul>${li(s.cui,';')}</ul><h3>Ferramentas</h3><p>${esc(s.fer)}</p><h3>Sem a ferramenta?</h3><p>${esc(s.jei)}</p>`:''}
+ <label>Minhas anotações</label><textarea rows="3" data-nota="${esc(s.n)}">${esc(notas[s.n]||'')}</textarea><div class="row">${bt('orcar','Pôr no orçamento',s.n,'')}</div>`)}
+function pendencias(){const p=[],d=hoje(),dias=x=>Math.round((new Date(d)-new Date(x))/864e5);
+ hist.forEach(h=>{const n=h.q.cli||h.q.num;
+  if(h.st==='Enviado'&&h.criado&&dias(h.criado)>=2)p.push([`${n}: sem resposta há ${dias(h.criado)} dias`,'Cobrar resposta',h]);
+  if(h.st==='Feito')p.push([`${n}: falta receber ${R(h.total)}`,'Cobrar pagamento',h]);
+  if(h.st==='Aprovado'&&h.q.data&&h.q.data<d)p.push([`${n}: serviço atrasado (${dBR(h.q.data)})`,'',h]);
+  if(h.feito&&h.st==='Pago'){const r=cfg.garantia-dias(h.feito);if(r>=0&&r<=7)p.push([`${n}: garantia acaba em ${r} dia(s)`,'Garantia e indicação',h])}});
+ return p}
+const V={
+orc(){const p=pendencias(),L=lista();return`${p.length?det('pend',`🔔 ${p.length} pendência(s)`,p.map(([t,m,h])=>`<div class="l"><span>${esc(t)}</span>${m?`<button class="s f" data-a="msgh" data-i="${hist.indexOf(h)}" data-m="${m}">Avisar</button>`:''}</div>`).join('')):''}
+<div class="c"><h2>1. Cliente ${esc(q.num||'')}</h2><input id="cli" list="cl" placeholder="Nome" aria-label="Nome" value="${esc(q.cli)}"><datalist id="cl">${Object.keys(clientes).map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+<input id="fone" type="tel" placeholder="WhatsApp com DDD" aria-label="WhatsApp" value="${esc(q.fone)}">
+<input id="end" placeholder="Endereço ou bairro" aria-label="Endereço" value="${esc(q.end)}"></div>
+<div class="c"><h2>2. Serviços</h2><textarea id="fala" rows="2" placeholder="Ex: trocar duas tomadas e um chuveiro, 8 km"></textarea>
+<div class="row">${bt('ouvir','🎤 Falar')}${bt('entender','Adicionar','','')}</div>
+<select id="sel" aria-label="Escolher serviço"><option value="">Ou escolha na lista...</option>${servs().map((s,i)=>`<option value="${i}">${esc(s.n)} — ${R(medio(s))}</option>`).join('')}</select>
+${q.itens.map((i,x)=>{const s=servs().find(s=>s.n===i.n),f=s&&faixa(s);return`<div class="it"><b>${esc(i.n)}</b><div class="row"><button class="s f" data-a="menos" data-i="${x}">−</button><span class="f">${i.q}</span><button class="s f" data-a="mais" data-i="${x}">+</button><input aria-label="Preço de cada" type="number" step="any" data-preco="${x}" value="${i.v}"><button class="s f" data-a="tirar" data-i="${x}">✕</button></div>${f?`<div class="row mini">${['min','med','max'].map(k=>`<button class="s" data-a="nivel" data-i="${x}" data-m="${k}">${k==='min'?'mín':k==='med'?'méd':'máx'} ${f[k]}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>
+${det('mais','Mais opções',`<div class="row"><div>${inp('data','Data',q.data,'date')}</div><div>${inp('hora','Hora',q.hora,'time')}</div></div>
+<div class="row"><div>${inp('km','Km só de ida',q.km,'number')}</div><div>${inp('miudo','Miúdo R$',q.miudo,'number')}</div><div>${inp('desc','Desconto R$',q.desc,'number')}</div></div>
+${chk('urg',`Urgência, noite ou fim de semana (+${cfg.urg}%)`,q.urg)}${chk('semMin','Não cobrar visita mínima desta vez',q.semMin)}${chk('semPac','Sem desconto por pacote desta vez',q.semPac)}${inp('obs','Observação no orçamento',q.obs)}
+<div class="row">${bt('mapa','📍 Mapa')}${bt('msg','💬 Pedir fotos','Pedir fotos')}</div>`)}
+${det('mat',`Materiais (${L.length})`,`<small>Preço vazio ou zero = cliente compra. Com preço = você fornece e entra no total.</small>${L.map((m,x)=>`<div class="row"><input class="f qt" type="number" aria-label="Quantidade" data-mq="${x}" value="${m.q}"><input aria-label="Material" data-mn="${x}" value="${esc(m.n)}"><input class="f pr" type="number" step="any" placeholder="R$" aria-label="Preço" data-mv="${x}" value="${m.v||''}"><button class="s f" data-a="mtirar" data-i="${x}">✕</button></div>`).join('')}
+<div class="row">${bt('madd','+ Item')}${bt('mzap','Enviar lista')}</div><select id="kit" aria-label="Kit"><option value="">Adicionar kit pronto...</option>${cfg.kits.split('\n').filter(Boolean).map((k,i)=>`<option value="${i}">${esc(k.split(':')[0])}</option>`).join('')}</select>`)}
+${det('chk','Checklist de ferramentas',checklist(q.itens))}
+<div class="c"><h2>3. Enviar</h2><div id="res">${resumo()}</div><div class="row">${bt('zap','WhatsApp','','g')}${bt('pdf','📄 PDF','','')}</div>
+<div class="row">${bt('previa','👁 Prévia')}${bt('link','🔗 Aprovação')}${bt('email','✉️ E-mail')}</div><div class="row">${bt('guardar','💾 Salvar')}${bt('novo','Novo')}</div><pre id="pv" hidden></pre></div>`},
+guia(){const l=servs().filter(s=>!busca||norm(s.n+' '+s.c+' '+(s.k||[]).join(' ')+' '+(s.mat||'')).includes(norm(busca)));
+ return`<div class="c"><input id="busca" type="search" placeholder="Buscar: chuveiro, box, rede..." aria-label="Buscar" value="${esc(busca)}"></div>
+ ${det('dicas','💡 Dicas do dia a dia',`<ul>${cfg.dicas.split('\n').filter(Boolean).map(d=>`<li>${esc(d)}</li>`).join('')}</ul><small>Edite em Mais → Ajustes.</small>`)}
+ <div id="lg">${l.map(guiaHTML).join('')||'<div class="c">Nada encontrado.</div>'}</div><p><small>Guia de apoio: siga o manual do fabricante e as normas. Sem segurança para fazer, não faça.</small></p>`},
+ag(){const d=hoje(),F={Todos:()=>1,Hoje:h=>h.q.data===d,'Próximos':h=>h.q.data>d,Atrasados:h=>h.st==='Aprovado'&&h.q.data&&h.q.data<d,Prioridade:h=>h.prio};
+ const l=hist.filter(F[filtro]).sort((a,b)=>(b.prio?1:0)-(a.prio?1:0)||(a.q.data||'9').localeCompare(b.q.data||'9'));
+ return`<div class="c chips">${Object.keys(F).map(f=>bt('filtro',f,f,f===filtro?'':'s')).join('')}</div>`+(l.map(h=>{const i=hist.indexOf(h);return`<div class="c"><div class="l"><b>${h.prio?'⭐ ':''}${esc(h.q.cli||'Sem nome')}</b><b>${R(h.total)}</b></div><small>${esc(h.q.num)} ${h.q.data?'• '+dBR(h.q.data)+' '+esc(h.q.hora||''):''}</small>
+<select data-st="${i}" aria-label="Situação">${['Rascunho','Enviado','Aprovado','Feito','Pago','Recusado'].map(s=>`<option${s===h.st?' selected':''}>${s}</option>`).join('')}</select>
+<div class="row">${bt('abrir','Abrir',i)}${bt('recibo','Recibo',i)}${bt('pix','Pix',i)}</div>
+${det('h'+h.q.num,'Mais',`<div class="row">${bt('dup','Duplicar',i)}${bt('aditivo','Aditivo',i)}${bt('prio','⭐',i)}</div><div class="row">${bt('lembrete','⏰ Agenda do celular',i)}${bt('msgh','A caminho',i).replace('data-i',`data-m="Estou a caminho" data-i`)}${bt('apagar','Apagar',i)}</div>
+<label>Foto de antes</label><input type="file" accept="image/*" data-foto="${esc(h.q.num)}" data-m="Antes"><label>Foto de depois</label><input type="file" accept="image/*" data-foto="${esc(h.q.num)}" data-m="Depois"><div class="fotos" data-fotos="${esc(h.q.num)}"></div>`)}</div>`}).join('')||'<div class="c">Nada aqui ainda.</div>')},
+mais(){if(!sub)return[['msgs','💬 Mensagens prontas'],['precos','💰 Meus preços (só você vê)'],['clientes','👥 Clientes'],['resumo','📊 Resumo do mês'],['cfg','⚙️ Ajustes e cópia de segurança']].map(([k,n])=>`<div class="c"><button class="s w" data-a="sub" data-i="${k}">${n}</button></div>`).join('');
+ return bt('sub','← Voltar','')+S[sub]()}};
+const S={
+msgs(){return Object.entries(msgs).map(([k,v])=>`<div class="c"><h2>${esc(k)}</h2><textarea rows="4" data-msg="${esc(k)}" aria-label="${esc(k)}">${esc(v)}</textarea><div class="row">${bt('copiar','Copiar',k)}${bt('msg','WhatsApp',k,'g')}</div></div>`).join('')+'<p><small>{cliente}, {num} e {total} são preenchidos sozinhos.</small></p>'},
+precos(){return`<div class="c"><small>Mínimo, médio e máximo. O médio entra no orçamento. Nada desta tela vai para o cliente. Apague o campo para voltar ao sugerido.</small></div>`+[...new Set(servs().map(s=>s.c))].map(c=>det('p'+c,esc(c),servs().filter(s=>s.c===c).map(s=>{const f=faixa(s);return`<label>${esc(s.n)}</label><div class="row">${['min','med','max'].map(k=>`<input type="number" step="any" aria-label="${k} ${esc(s.n)}" data-faixa="${esc(s.n)}" data-m="${k}" value="${f[k]}">`).join('')}</div>`}).join(''))).join('')+`<div class="c"><h2>Novo serviço</h2>${inp('xn','Nome','')}${inp('xv','Preço médio R$','','number')}${inp('xm','Materiais (separe com ;)','')}<div class="row">${bt('extra','Salvar serviço','','')}</div></div>`+(extras.length?`<div class="c">${extras.map((s,i)=>`<div class="l"><span>${esc(s.n)}</span>${bt('xtirar','✕',i)}</div>`).join('')}</div>`:'')},
+clientes(){return Object.entries(clientes).map(([n,c])=>`<div class="c"><b>${esc(n)}</b><div><small>${esc(c.fone)} ${esc(c.end)}</small></div><div class="row">${bt('cli','Novo orçamento',n)}${bt('ctirar','Apagar',n)}</div></div>`).join('')||'<div class="c">Os clientes são salvos junto com o orçamento.</div>'},
+resumo(){const m=hoje().slice(0,7),doMes=hist.filter(h=>(h.pago||'').startsWith(m)),rec=doMes.reduce((a,h)=>a+h.total,0),areceber=hist.filter(h=>h.st==='Feito').reduce((a,h)=>a+h.total,0),g=gastos.filter(x=>x.d.startsWith(m)),gt=g.reduce((a,x)=>a+x.v,0);
+ return`<div class="c"><div class="l"><span>Recebido no mês</span><b>${R(rec)}</b></div><div class="l"><span>Gastos no mês</span><b>${R(gt)}</b></div><div class="l t"><span>Sobrou</span><span>${R(rec-gt)}</span></div><div class="l"><span>A receber</span><b>${R(areceber)}</b></div></div>
+ <div class="c"><h2>Anotar gasto</h2>${inp('gn','O que foi','')}${inp('gv','Valor R$','','number')}<div class="row">${bt('gasto','Salvar','','')}</div>${g.map(x=>`<div class="l"><span>${esc(x.n)}</span><b>${R(x.v)} ${bt('gtirar','✕',gastos.indexOf(x))}</b></div>`).join('')}</div>`},
+cfg(){const c=(k,l,t='number')=>inp('c_'+k,l,cfg[k],t);return det('e','Minha empresa',c('nome','Nome no orçamento','text')+c('fone','Meu WhatsApp','tel')+c('email','Meu e-mail','email')+c('cidade','Cidade','text')+c('pix','Chave Pix (telefone com DDD entre parênteses)','text')+`<label>Logo</label><input type="file" accept="image/*" id="logo">${cfg.logo?`<img class="logo" src="${esc(cfg.logo.data)}" alt="Logo">`+bt('semlogo','Tirar logo'):''}`)
+ +det('v','Preços e descontos',c('dia','Valor do meu dia (R$)')+c('horas','Horas cobradas por dia')+c('min','Visita mínima (% do dia)')+c('margem','Margem (%)')+chk('c_pacote','Desconto por pacote',cfg.pacote)+c('dOutro','Desconto nos outros serviços (%)')+c('dRep','Desconto nos repetidos (%)')+c('semDesc','Sem desconto (palavras, separadas por vírgula)','text')+c('urg','Adicional de urgência (%)')+c('markup','Acréscimo no material que eu forneço (%)'))
+ +det('d','Deslocamento',c('combustivel','Preço do combustível (R$/litro)')+c('kml','Km por litro')+c('desgaste','Desgaste e tempo por km (R$)'))
+ +det('pg','Pagamento e prazos',c('pgto','Formas de pagamento','text')+c('sinal','Entrada (%)')+c('cartao','Acréscimo no cartão (%)')+c('validade','Validade (dias)')+c('garantia','Garantia (dias)'))
+ +det('t','Textos',chk('c_mostraPol','Mostrar política no orçamento',cfg.mostraPol)+area('c_politica','Política de atendimento',cfg.politica,12)+area('c_kits','Kits (Nome: item; item)',cfg.kits,6)+area('c_dicas','Dicas (uma por linha)',cfg.dicas,8))
+ +`<div class="c"><h2>Cópia de segurança</h2><small>Os dados ficam só neste celular. A cópia não inclui as fotos.</small><div class="row">${bt('backup','Baixar cópia')}</div><label for="imp">Restaurar cópia</label><input id="imp" type="file" accept=".json"></div>`}};
+function render(){$('m').innerHTML=V[tab]();$('nav').innerHTML=[['orc','Orçar'],['guia','Guia'],['ag','Agenda'],['mais','Mais']].map(([k,n])=>`<button data-t="${k}" class="${k===tab?'on':''}">${n}</button>`).join('');mostraFotos()}
+const fill=(k,d)=>msgs[k].replace(/\{cliente\}/g,d.cli||'').replace(/\{num\}/g,d.num||'orçamento').replace(/\{total\}/g,R(d.tot));
+const A={
+ entender(){const r=entender($('fala').value);r.achados.forEach(a=>add(a.sv,a.q));if(r.km!==null)q.km=r.km;if(r.nome)q.cli=r.nome;render();toast(r.achados.length?'Adicionado. Confira a lista.':'Não reconheci. Escolha na lista.')},
+ ouvir(){const Sp=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Sp)return toast('Use o microfone do teclado para ditar');const r=new Sp();r.lang='pt-BR';r.onresult=e=>{$('fala').value=e.results[0][0].transcript;A.entender();keep()};r.onerror=()=>toast('Não ouvi. Use o microfone do teclado.');r.start();toast('Pode falar...')},
+ mais(i){q.itens[i].q++;q.lista=null},menos(i){if(q.itens[i].q>1){q.itens[i].q--;q.lista=null}},tirar(i){q.itens.splice(i,1);q.lista=null},
+ nivel(i,el){q.itens[i].v=faixa(servs().find(s=>s.n===q.itens[i].n))[el.dataset.m]},
+ madd(){q.lista=[...lista(),{n:'',q:1,v:0}]},mtirar(i){q.lista=lista().filter((_,x)=>x!==+i)},
+ mzap(){zap(q.fone,'Lista de material:\n'+lista().map(m=>`- ${m.q}x ${m.n}`).join('\n'))},
+ mapa(){if(!q.end)return toast('Preencha o endereço');location.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q.end+' '+cfg.cidade)},
+ guardar(){if(salvar()){render();toast('Salvo na Agenda')}},
+ pdf(){const h=salvar('Enviado');if(h){pdf(h.d);render()}},
+ zap(){const h=salvar('Enviado');if(h){render();zap(q.fone,texto(h.d))}},
+ email(){const h=salvar('Enviado');if(h){location.href=`mailto:?subject=${encodeURIComponent('Orçamento '+h.d.num+' - '+cfg.nome)}&body=${encodeURIComponent(texto(h.d))}`}},
+ previa(){const p=$('pv');p.hidden=!p.hidden;p.textContent=texto(doc())},
+ link(){if(!location.protocol.startsWith('http'))return toast('O link só funciona com o app publicado (GitHub Pages)');if(!cfg.fone)return toast('Preencha seu WhatsApp em Ajustes');const h=salvar('Enviado');if(h){render();zap(q.fone,'Segue seu orçamento. Veja e aprove aqui: '+location.origin+location.pathname+'#o='+b64(h.d))}},
+ novo(){q=blank();abertos.delete('mais')},
+ abrir(i){q={...blank(),...structuredClone(hist[i].q)};tab='orc'},
+ dup(i){q={...blank(),...structuredClone(hist[i].q),data:'',hora:''};delete q.num;delete q.ref;tab='orc'},
+ aditivo(i){const o=hist[i].q;q={...blank(),cli:o.cli,fone:o.fone,end:o.end,ref:o.num,semMin:true};tab='orc';toast('Adicione o serviço extra')},
+ prio(i){hist[i].prio=!hist[i].prio;save('hist',hist)},
+ recibo(i){pdf(hist[i].d,true)},
+ pix(i){if(!cfg.pix)return toast('Cadastre a chave Pix em Ajustes');copiar(pixCode(hist[i].total))},
+ lembrete(i){if(!hist[i].q.data)return toast('Abra o orçamento e coloque a data');compartilhar(ics(hist[i]))},
+ apagar(i){if(confirm('Apagar este orçamento?')){hist.splice(i,1);save('hist',hist)}},
+ msgh(i,el){const h=hist[i];zap(h.q.fone,fill(el.dataset.m,h.d))},
+ msg(k){zap(q.fone,fill(k,doc()))},copiar(k){copiar(fill(k,doc()))},
+ filtro(f){filtro=f},sub(k){sub=k},
+ orcar(n){add(servs().find(s=>s.n===n));tab='orc';toast('Adicionado ao orçamento')},
+ extra(){const n=$('xn').value.trim(),v=num($('xv').value);if(!n||!v)return toast('Preencha nome e preço');if(servs().some(s=>s.n===n))return toast('Já existe serviço com esse nome');extras.push({n,c:'Meus serviços',v,h:0,mat:$('xm').value});save('extras',extras)},
+ xtirar(i){extras.splice(i,1);save('extras',extras)},
+ cli(n){q={...blank(),cli:n,...clientes[n]};tab='orc'},ctirar(n){if(confirm('Apagar cliente?')){delete clientes[n];save('clientes',clientes)}},
+ gasto(){const n=$('gn').value.trim(),v=num($('gv').value);if(!n||!v)return toast('Preencha os dois campos');gastos.push({n,v,d:hoje()});save('gastos',gastos)},gtirar(i){gastos.splice(i,1);save('gastos',gastos)},
+ semlogo(){cfg.logo='';save('cfg',cfg)},
+ backup(){compartilhar(new File([JSON.stringify({cfg,precos,faixas,extras,notas,hist,msgs,clientes,gastos,seq:load('seq',0)})],'backup-psr.json',{type:'application/json'}))}};
+const RERENDER=['mais','menos','tirar','nivel','madd','mtirar','novo','abrir','dup','aditivo','prio','apagar','filtro','sub','orcar','extra','xtirar','cli','ctirar','gasto','gtirar','semlogo'];
+function cliente(d){$('nav').remove();$('top').textContent=d.p.nome||'Orçamento';
+ $('m').innerHTML=`<div class="c">${linhas(d).slice(1).map(l=>`<div>${esc(l[0])||'&nbsp;'}</div>`).join('')}</div><div class="c"><button class="g w" id="ok">✅ Aprovar pelo WhatsApp</button></div>`;
+ $('ok').onclick=()=>zap(d.p.fone,`Aprovo o orçamento ${d.num} no valor de ${R(d.tot)}. ${d.cli}`)}
+if(location.hash.startsWith('#o=')){try{cliente(unb64(location.hash.slice(3)))}catch{$('m').textContent='Link inválido.';$('nav').remove()}}
+else{
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-t]'),a=e.target.closest('[data-a]');
+  if(t){tab=t.dataset.t;sub='';render();scrollTo(0,0)}
+  if(a){const k=a.dataset.a;A[k](a.dataset.i,a);if(RERENDER.includes(k)){keep();render()}}});
+ document.addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k){e.target.open?abertos.add(k):abertos.delete(k)}},true);
+ document.addEventListener('input',e=>{const t=e.target,id=t.id,D=t.dataset;
+  if(t.type==='file'||t.tagName==='SELECT')return;
+  if(id==='busca'){busca=t.value;const x=document.createElement('div');x.innerHTML=V.guia();$('lg').replaceWith(x.querySelector('#lg'));return}
+  if(D.nota!==undefined){notas[D.nota]=t.value;save('notas',notas);return}
+  if(D.msg!==undefined){msgs[D.msg]=t.value;save('msgs',msgs);return}
+  if(D.faixa!==undefined){const n=D.faixa,k=D.m,v=t.value===''?undefined:num(t.value);
+   if(k==='med'){v===undefined?delete precos[n]:precos[n]=v;save('precos',precos)}else{faixas[n]={...faixas[n],[k]:v};save('faixas',faixas)}return}
+  if(id.startsWith('c_')){const k=id.slice(2);cfg[k]=t.type==='checkbox'?t.checked:typeof PADRAO[k]==='number'?num(t.value):t.value;save('cfg',cfg);return}
+  if(['cli','fone','end','data','hora','obs'].includes(id))q[id]=t.value;
+  else if(['km','miudo','desc'].includes(id))q[id]=num(t.value);
+  else if(['urg','semMin','semPac'].includes(id))q[id]=t.checked;
+  else if(D.preco!==undefined)q.itens[D.preco].v=num(t.value);
+  else if(D.mq!==undefined||D.mn!==undefined||D.mv!==undefined){q.lista=lista();if(D.mq!==undefined)q.lista[D.mq].q=num(t.value);else if(D.mn!==undefined)q.lista[D.mn].n=t.value;else q.lista[D.mv].v=num(t.value)}
+  else return;
+  keep();if($('res'))$('res').innerHTML=resumo()});
+ document.addEventListener('change',async e=>{const t=e.target,D=t.dataset;
+  if(t.id==='sel'&&t.value!==''){add(servs()[t.value]);keep();render()}
+  if(t.id==='kit'&&t.value!==''){const k=cfg.kits.split('\n').filter(Boolean)[t.value];q.lista=[...lista(),...(k.split(':')[1]||'').split(';').map(n=>({n:n.trim(),q:1,v:0})).filter(m=>m.n)];keep();render()}
+  if(t.id==='cli'&&clientes[t.value]){Object.assign(q,clientes[t.value]);keep();render()}
+  if(D.st!==undefined){const h=hist[D.st];h.st=t.value;if(t.value==='Feito'||t.value==='Pago')h.feito=h.feito||hoje();h.pago=t.value==='Pago'?h.pago||hoje():undefined;save('hist',hist);render()}
+  if(D.foto!==undefined&&t.files[0]){try{const f=await reduzir(t.files[0],900),l=await fotos(D.foto)||[];l.push({t:D.m,src:f.data});await fotos(D.foto,l);mostraFotos()}catch{toast('Não consegui salvar a foto')}t.value=''}
+  if(t.id==='logo'&&t.files[0]){try{cfg.logo=await reduzir(t.files[0],400);save('cfg',cfg);render()}catch{toast('Imagem não suportada')}}
+  if(t.id==='imp'&&t.files[0]){try{const b=JSON.parse(await t.files[0].text());if(!b.cfg||!Array.isArray(b.hist))throw 0;['cfg','precos','faixas','extras','notas','hist','msgs','clientes','gastos','seq'].forEach(k=>{if(b[k]!==undefined)save(k,b[k])});location.reload()}catch{toast('Arquivo de cópia inválido')}}});
+ render();
+ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
